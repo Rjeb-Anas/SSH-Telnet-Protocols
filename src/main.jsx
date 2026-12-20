@@ -36,7 +36,7 @@ import Shield from './Shield'
 import Diagram from './Diagram'
 import { slides, references } from './course'
 import { Compare, Trust, Sequence, count } from './Labs'
-import logo from './fst-fes-logo.png'
+import logo from './ar.svg?inline'
 
 const num = (n) => String(n).padStart(2, '0')
 const total = slides.length
@@ -326,7 +326,7 @@ function App() {
     }
   }, [])
   useEffect(() => {
-    document.title = (slide ? slide.title + ' · ' : '') + 'SSH & Telnet · FST Fès'
+    document.title = (slide ? slide.title + ' · ' : '') + 'SSH & Telnet · AR'
     function key(e) {
       if (
         menu ||
@@ -357,10 +357,7 @@ function App() {
     <main className={page ? 'deck' : 'cover'}>
       <header className="top">
         <button className="brand" onClick={() => go(0)} title="Accueil">
-          <img src={logo} alt="" />
-          <div>
-            FST FÈS <span>·</span> USMBA<p>Faculté des Sciences et Techniques</p>
-          </div>
+          <img src={logo} alt="AR" />
         </button>
         <nav>
           {page > 0 && (
@@ -438,9 +435,7 @@ function App() {
         </footer>
       ) : (
         <footer className="foot">
-          <span>
-            FST Fès <em /> Année universitaire 2026–2027
-          </span>
+          <span>AR</span>
           <span>
             <kbd>
               <ArrowLeft />

@@ -42,4 +42,4 @@ Le workflow GitHub Actions publie automatiquement les modifications de `main` su
 - SSH — [architecture](https://www.rfc-editor.org/rfc/rfc4251.html), [authentification](https://www.rfc-editor.org/rfc/rfc4252.html), [transport](https://www.rfc-editor.org/rfc/rfc4253.html), [connexion](https://www.rfc-editor.org/rfc/rfc4254.html)
 - [AES-GCM dans SSH](https://www.rfc-editor.org/rfc/rfc5647.html) et [TCP](https://www.rfc-editor.org/rfc/rfc9293.html)
 
-Logo FST Fès repris du dépôt STP-Protocol. Polices Manrope et JetBrains Mono sous licence SIL Open Font License. Icônes Lucide.
+Polices Manrope et JetBrains Mono sous licence SIL Open Font License. Icônes Lucide.

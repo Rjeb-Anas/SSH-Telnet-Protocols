@@ -15,7 +15,7 @@ export const slides = [
       ],
       [
         'Le résultat revient au client',
-        'Le terminal affiche « srv-fes », le nom du serveur. Le clavier et l’écran restent locaux.',
+        'Le terminal affiche « srv-ar », le nom du serveur. Le clavier et l’écran restent locaux.',
       ],
     ],
   },
@@ -54,7 +54,7 @@ export const slides = [
       ['Connexion TCP', 'port 23'],
       ['Options Telnet', 'écho, type de terminal', true],
       ['hostname', 'caractères NVT'],
-      ['srv-fes', 'texte affiché', true],
+      ['srv-ar', 'texte affiché', true],
     ],
     rows: [
       [

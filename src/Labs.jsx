@@ -53,7 +53,7 @@ const telnet = [
   [
     'Mot de passe fictif',
     'Le terminal masque la saisie. Sur la liaison, les octets du mot de passe restent lisibles. Comparez les vues Texte et Hex.',
-    'FesDemo!\r\n',
+    'ARDemo!!\r\n',
     0,
     'En clair',
   ],
@@ -67,7 +67,7 @@ const telnet = [
   [
     'Réponse du serveur',
     'Le nom de la machine distante revient au terminal. Un observateur du flux peut également le lire.',
-    'srv-fes\r\n',
+    'srv-ar\r\n',
     1,
     'En clair',
   ],
@@ -141,7 +141,7 @@ const ssh = (key) => [
   [
     'Résultat protégé',
     'Le client déchiffre et vérifie les données reçues avant d’afficher le nom du serveur.',
-    'srv-fes',
+    'srv-ar',
     1,
     'Chiffré',
   ],
@@ -321,7 +321,7 @@ export function Sequence({ secure, step, setStep, playing, setPlaying, open }) {
                 )}
                 {step === 6 && (
                   <>
-                    srv-fes
+                    srv-ar
                     <br />
                   </>
                 )}
@@ -426,7 +426,7 @@ export function Trust() {
               ? matches
                 ? 'Nouvelle clé confirmée'
                 : 'Empreintes différentes'
-              : 'Clé inconnue pour srv-fes'}
+              : 'Clé inconnue pour srv-ar'}
           </h2>
           <p>
             {checked
@@ -443,7 +443,7 @@ export function Trust() {
         <div className="trustpanel">
           <div className="boardtitle">
             <b>Clé d’hôte SSH</b>
-            <code>srv-fes</code>
+            <code>srv-ar</code>
           </div>
           <div className="keyrow">
             <span>Clé mémorisée</span>
@@ -471,7 +471,7 @@ export function Trust() {
   )
 }
 const commands = {
-  hostname: 'srv-fes',
+  hostname: 'srv-ar',
   whoami: 'etudiant',
   pwd: '/home/etudiant',
   'date -u': 'Mon Jan 11 09:00:00 UTC 2027',
