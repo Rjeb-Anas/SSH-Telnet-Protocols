@@ -2,7 +2,7 @@
 
 [Ouvrir la présentation](https://rjeb-anas.github.io/SSH-Telnet-Protocols/)
 
-Cours interactif en français sur l’administration à distance. Les 17 diapositives reprennent le format de [STP-Protocol](https://github.com/Rjeb-Anas/STP-Protocol) avec des schémas, quatre simulations et un quiz corrigé.
+Cours interactif en français sur l’administration à distance. Les 16 diapositives associent des schémas de protocole et quatre simulations guidées. Chaque simulation est accessible depuis la page d’accueil.
 
 ## Démonstrations
 
@@ -10,7 +10,7 @@ Cours interactif en français sur l’administration à distance. Les 17 diaposi
 | --- | --- |
 | [05 · Telnet](https://rjeb-anas.github.io/SSH-Telnet-Protocols/#5) | À l’étape 5, comparez la saisie masquée dans le terminal et les octets visibles dans le flux. Basculez entre texte et hexadécimal. |
 | [09 · SSH](https://rjeb-anas.github.io/SSH-Telnet-Protocols/#9) | Suivez la négociation jusqu’à NEWKEYS. À l’étape 7, alternez entre signature et mot de passe. |
-| [10 · Clé d’hôte](https://rjeb-anas.github.io/SSH-Telnet-Protocols/#10) | Dans chaque cas, consultez une source indépendante et décidez si la connexion doit rester bloquée. |
+| [10 · Clé d’hôte](https://rjeb-anas.github.io/SSH-Telnet-Protocols/#10) | Lancez la vérification dans les deux scénarios pour observer une rotation de clé légitime et une usurpation. |
 | [12 · Intégrité](https://rjeb-anas.github.io/SSH-Telnet-Protocols/#12) | Renvoyez une même commande, observez le changement du texte chiffré puis modifiez un bit. Comparez les résultats. |
 
 Les échanges sont simulés dans le navigateur. Les adresses, les identifiants et les empreintes sont fictifs. Aucune commande système ne s’exécute. Le comparateur utilise Web Crypto et AES-GCM sur le contenu de la commande avec une nouvelle clé et un nouvel IV à chaque essai. Il illustre la confidentialité et l’intégrité sans reproduire l’encapsulation SSH complète ni le calcul de la somme de contrôle TCP.

@@ -193,7 +193,7 @@ export const slides = [
   {
     section: 'Simulation 03',
     title: 'La clé du serveur a changé',
-    intro: 'Le client a interrompu la connexion. Vérifiez l’identité du serveur avant de décider.',
+    intro: 'Comparez une rotation de clé légitime avec une tentative d’usurpation.',
     lab: 'trust',
   },
   {
@@ -260,12 +260,7 @@ export const slides = [
       ],
     ],
   },
-  {
-    section: 'Évaluation',
-    title: 'Quiz de fin de séance',
-    intro: 'Choisissez une réponse pour découvrir l’explication.',
-    quiz: true,
-  },
+
   {
     section: 'Références',
     title: 'Pour approfondir',
@@ -288,8 +283,8 @@ export const slides = [
         'Le chiffrement préserve la confidentialité et le contrôle d’intégrité détecte les modifications.',
       ],
       [
-        'Question à discuter',
-        'Que feriez-vous si l’empreinte d’un serveur changeait juste après une opération de maintenance ?',
+        'Vérifiez la clé d’hôte',
+        'Si l’empreinte change après une maintenance, confirmez la nouvelle clé par un canal indépendant avant de vous reconnecter.',
       ],
     ],
   },
@@ -303,40 +298,4 @@ export const references = [
   ['4254', 'Connexion SSH', 'Canaux et sessions'],
   ['5647', 'AES-GCM pour SSH', 'Chiffrement authentifié'],
   ['9293', 'TCP', 'Établissement de la connexion'],
-]
-export const questions = [
-  [
-    'Un mot de passe Telnet ne s’affiche pas. Que peut lire un observateur du flux classique ?',
-    ['Uniquement des astérisques', 'Les caractères transmis', 'Seulement le nom du compte'],
-    1,
-    'La suppression de l’écho agit sur l’affichage. Le flux Telnet classique contient encore les caractères saisis.',
-  ],
-  [
-    'Quel port TCP le client SSH utilise-t-il par défaut sur le serveur ?',
-    ['22', '23', '443'],
-    0,
-    'Le port 22 est le port usuel de SSH. Le port 23 est celui de Telnet.',
-  ],
-  [
-    'Le serveur présente une nouvelle clé. Quelle est la première action à mener ?',
-    [
-      'Effacer la clé précédente',
-      'Ressaisir le mot de passe',
-      'Confirmer l’empreinte par un canal fiable',
-    ],
-    2,
-    'Une rotation légitime et une usurpation peuvent produire la même alerte. Vérifiez l’identité avant de continuer.',
-  ],
-  [
-    'Que transmet un client SSH pour prouver qu’il possède la clé privée ?',
-    ['Sa clé privée chiffrée', 'Une signature liée à la session', 'Une copie de known_hosts'],
-    1,
-    'Le serveur vérifie cette signature avec la clé publique autorisée. La clé privée reste locale.',
-  ],
-  [
-    'Une fois SSH établi, quelle information reste visible sur le réseau ?',
-    ['La commande saisie', 'Le contenu du fichier SFTP', 'Les adresses IP et les ports TCP'],
-    2,
-    'Le routage et le transport nécessitent encore ces informations. La taille et le rythme du trafic restent aussi observables.',
-  ],
 ]

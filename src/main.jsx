@@ -4,7 +4,10 @@ import {
   ArrowRight,
   ArrowLeft,
   ArrowUpRight,
-  ArrowRightLeft,
+  Terminal,
+  LockKeyhole,
+  Fingerprint,
+  Binary,
   ChevronLeft,
   ChevronRight,
   Play,
@@ -12,21 +15,26 @@ import {
   Minimize,
   List,
   House,
-  RotateCcw,
   X,
-  Check,
-  MonitorPlay,
   Layers,
-  BookOpen,
-  GraduationCap,
+  Monitor,
+  Server,
+  Network,
+  ShieldCheck,
+  FolderSync,
+  HardDrive,
+  KeyRound,
+  ClipboardCheck,
+  Power,
   FlaskConical,
   ExternalLink,
 } from 'lucide-react'
 import '@fontsource-variable/manrope/index.css'
 import '@fontsource-variable/jetbrains-mono/index.css'
 import './style.css'
+import Shield from './Shield'
 import Diagram from './Diagram'
-import { slides, references, questions } from './course'
+import { slides, references } from './course'
 import { Compare, Trust, Sequence, count } from './Labs'
 import logo from './fst-fes-logo.png'
 
@@ -35,78 +43,99 @@ const total = slides.length
 const labs = slides.filter((s) => s.lab)
 const indexFromHash = () => Math.min(total, Math.max(0, parseInt(location.hash.slice(1), 10) || 0))
 
-function Cover({ start, menu }) {
+const demos = [
+  [Terminal, 'Session Telnet', 'Trafic en clair'],
+  [LockKeyhole, 'Connexion SSH', 'Échange de clés'],
+  [Fingerprint, 'Identité du serveur', 'Clé d’hôte'],
+  [Binary, 'Intégrité du flux', 'Comparaison des flux'],
+]
+function Cover({ start }) {
   return (
     <div className="home">
       <div className="hero">
         <div className="heroText">
           <small>
-            <i /> RÉSEAUX INFORMATIQUES
+            <i />
+            Sécurité des réseaux
           </small>
           <h1>
             SSH <span>&amp;</span> Telnet
           </h1>
           <h2>Administration à distance</h2>
-          <p>
-            Du texte en clair au canal chiffré, suivez le trajet d’une commande entre le client et le
-            serveur.
-          </p>
+          <p>Suivez le trajet d’une commande, du texte en clair de Telnet au canal chiffré de SSH.</p>
           <div className="actions">
             <button className="primary" onClick={start}>
               <Play fill="currentColor" />
               Démarrer la présentation
             </button>
-            <button onClick={() => menu('labs')}>
-              <FlaskConical />
-              Simulations
-            </button>
+            <span>
+              <Layers size={17} />
+              {total} diapositives
+            </span>
           </div>
         </div>
-        <Diagram />
+        <Shield />
       </div>
-      <div className="chapters">
-        {[
-          [BookOpen, 'Principes', 'Client, serveur et TCP', 1],
-          [ArrowRightLeft, 'Protocoles', 'Telnet et SSH-2', 3],
-          [MonitorPlay, 'Simulations', labs.length + ' expériences interactives', 0],
-          [GraduationCap, 'Évaluation', questions.length + ' questions commentées', 15],
-        ].map(([Icon, label, sub, to]) => (
-          <button key={label} onClick={() => (to ? start(to) : menu('labs'))}>
-            <span>
+      <section className="demos" aria-labelledby="labsTitle">
+        <h2 id="labsTitle">Simulations interactives</h2>
+        <div className="chapters">
+          {demos.map(([Icon, title, note], i) => (
+            <button key={title} onClick={() => start(slides.indexOf(labs[i]) + 1)}>
               <Icon />
-            </span>
-            <div>
-              <b>{label}</b>
-              <p>{sub}</p>
-            </div>
-            <ArrowUpRight size={17} />
-          </button>
-        ))}
-      </div>
+              <div>
+                <b>{title}</b>
+                <p>{note}</p>
+              </div>
+              <ArrowUpRight />
+            </button>
+          ))}
+        </div>
+      </section>
     </div>
   )
+}
+const stackIcons = {
+  Connexion: Network,
+  Authentification: Fingerprint,
+  'Transport SSH': ShieldCheck,
+  'Port 22': Server,
+  'Terminal interactif': Terminal,
+  'Commande unique': Binary,
+  SFTP: FolderSync,
+  'Transport commun': LockKeyhole,
+  Préparer: HardDrive,
+  Vérifier: KeyRound,
+  Tester: ClipboardCheck,
+  Retirer: Power,
 }
 function Figure({ slide: s }) {
   if (s.diagram) return <Diagram />
   if (s.stack)
     return (
       <div className="stack">
-        {s.stack.map(([id, label, info]) => (
-          <div key={id}>
-            <strong>{id}</strong>
-            <section>
-              <b>{label}</b>
-              <p>{info}</p>
-            </section>
-          </div>
-        ))}
+        {s.stack.map(([id, label, info]) => {
+          const Icon = stackIcons[label] || Layers
+          return (
+            <div key={id}>
+              <strong>{id}</strong>
+              <section>
+                <b>{label}</b>
+                <p>{info}</p>
+              </section>
+              <Icon size={25} strokeWidth={1.6} />
+            </div>
+          )
+        })}
       </div>
     )
   return (
     <div className="flow">
       <header>
-        {s.labels.map((n) => (
-          <b key={n}>{n}</b>
+        {s.labels.map((n, i) => (
+          <b key={n}>
+            {i ? <Server size={17} /> : <Monitor size={17} />}
+            {n}
+          </b>
         ))}
       </header>
       {s.flow.map(([m, sub, dir], i) => (
@@ -189,79 +218,7 @@ function Course({ slide: s }) {
     </div>
   )
 }
-function Quiz() {
-  const [n, pick] = useState(0),
-    [answers, set] = useState([])
-  const score = answers.filter((v, i) => v === questions[i][2]).length
-  const final = n === questions.length
-  const [q, opts, right, why] = questions[n] || []
-  const done = answers.length > n
-  return (
-    <div className="quiz">
-      <div className="quizhead">
-        <small>{final ? 'RÉSULTAT' : 'QUESTION ' + num(n + 1) + ' / ' + num(questions.length)}</small>
-        <b>
-          {score} / {questions.length} points
-        </b>
-      </div>
-      {final ? (
-        <>
-          <h2>{score === questions.length ? 'Sans faute !' : 'Fin du quiz'}</h2>
-          <p>
-            {score === questions.length
-              ? 'Vous avez identifié les protections apportées par SSH.'
-              : 'À revoir avant de terminer'}
-          </p>
-          {answers.map((a, i) =>
-            a === questions[i][2] ? null : (
-              <p key={i}>
-                {i + 1}. {questions[i][3]}
-              </p>
-            ),
-          )}
-          <button
-            className="primary"
-            onClick={() => {
-              set([])
-              pick(0)
-            }}
-          >
-            <RotateCcw />
-            Recommencer
-          </button>
-        </>
-      ) : (
-        <>
-          <h2>{q}</h2>
-          {opts.map((o, i) => (
-            <button
-              key={o}
-              disabled={done}
-              className={'option ' + (done && i === right ? 'good' : answers[n] === i ? 'bad' : '')}
-              onClick={() => set([...answers, i])}
-            >
-              <b>{'ABC'[i]}</b>
-              {o}
-              {done && i === right && <Check />}
-            </button>
-          ))}
-          {done && (
-            <div className="explain" role="status">
-              <p>
-                <b>{answers[n] === right ? 'Exact. ' : 'À retenir. '}</b>
-                {why}
-              </p>
-              <button className="primary" onClick={() => pick(n + 1)}>
-                {n === questions.length - 1 ? 'Résultat' : 'Question suivante'}
-                <ArrowRight />
-              </button>
-            </div>
-          )}
-        </>
-      )}
-    </div>
-  )
-}
+
 function Menu({ type, close, current, go }) {
   const ref = useRef(null)
   const choices = type === 'labs' ? labs : slides
@@ -292,6 +249,7 @@ function Menu({ type, close, current, go }) {
   }, [])
   return (
     <dialog
+      aria-label={type === 'labs' ? 'Simulations interactives' : 'Sommaire'}
       ref={ref}
       onCancel={close}
       onClick={(e) => {
@@ -422,7 +380,7 @@ function App() {
         </nav>
       </header>
       {page ? (
-        <div className="slide" key={page}>
+        <div className="slide" data-section={slide.section} key={page}>
           <div className="heading">
             <small>
               <i />
@@ -440,18 +398,16 @@ function App() {
             <Trust />
           ) : slide.lab === 'compare' ? (
             <Compare />
-          ) : slide.quiz ? (
-            <Quiz />
           ) : (
             <Course slide={slide} />
           )}
         </div>
       ) : (
-        <Cover start={start} menu={setMenu} />
+        <Cover start={start} />
       )}
       {page ? (
         <footer className="foot">
-          <button className="jump" onClick={() => setMenu('labs')}>
+          <button title="Simulations" className="jump" onClick={() => setMenu('labs')}>
             <FlaskConical />
             <span>Simulations</span>
           </button>
@@ -461,6 +417,7 @@ function App() {
               {slides.map((s, i) => (
                 <button
                   key={s.title}
+                  aria-label={s.title}
                   title={s.title}
                   aria-current={i + 1 === page ? 'page' : undefined}
                   data-done={i < page}
@@ -482,8 +439,7 @@ function App() {
       ) : (
         <footer className="foot">
           <span>
-            <Layers size={17} />
-            {total} diapositives <em /> Année 2026–2027
+            FST Fès <em /> Année universitaire 2026–2027
           </span>
           <span>
             <kbd>

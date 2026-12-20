@@ -9,6 +9,7 @@ import {
   LockKeyhole,
   LockKeyholeOpen,
   Monitor,
+  Mail,
   Server,
   ShieldCheck,
   Fingerprint,
@@ -185,6 +186,7 @@ export function Sequence({ secure, step, setStep, playing, setPlaying, open }) {
     last = step === steps.length - 1
   const Direction = [ArrowRight, ArrowLeft, ArrowLeftRight][dir]
   const Lock = encrypted ? LockKeyhole : LockKeyholeOpen
+  const Packet = encrypted ? LockKeyhole : Mail
   const go = (n) => {
     pause(false)
     setPlaying(false)
@@ -213,7 +215,7 @@ export function Sequence({ secure, step, setStep, playing, setPlaying, open }) {
     ? 'Données chiffrées · contenu illisible'
     : mode && readable
       ? plain
-      : msg.replace('\r\n', ' ␍␊')
+      : msg.replace('\r\n', '  ↵')
   return (
     <div className={'lab ' + (secure ? '' : 'amber')}>
       <div className="bar">
@@ -262,6 +264,7 @@ export function Sequence({ secure, step, setStep, playing, setPlaying, open }) {
             <button
               key={i}
               title={name}
+              aria-label={'Étape ' + (i + 1) + ' · ' + name}
               aria-current={i === step ? 'step' : undefined}
               onClick={() => go(i)}
             >
@@ -344,14 +347,22 @@ export function Sequence({ secure, step, setStep, playing, setPlaying, open }) {
             }}
           >
             <Endpoint />
-            <div className="track">
+            <div className={encrypted ? 'track protected' : 'track'} aria-hidden="true">
               <Direction size={26} />
-              {dir !== 1 && <i />}
-              {dir !== 0 && <i className="back" />}
+              {dir !== 1 && (
+                <i>
+                  <Packet size={16} />
+                </i>
+              )}
+              {dir !== 0 && (
+                <i className="back">
+                  <Packet size={16} />
+                </i>
+              )}
             </div>
             <Endpoint remote />
           </div>
-          <div className="packet">
+          <div className="packet" key={step + ':' + mode}>
             <div className="boardtitle">
               <b>Sur le réseau</b>
               {readable && step !== 0 ? (
@@ -381,37 +392,59 @@ export function Sequence({ secure, step, setStep, playing, setPlaying, open }) {
 export const count = (lab) => (lab === 'ssh' ? ssh(true).length : lab === 'telnet' ? telnet.length : 1)
 const known = 'SHA256:Kn7c…8QrL',
   presented = 'SHA256:As91…2Wja'
+
 export function Trust() {
-  const [scenario, setScenario] = useState(0),
-    [checked, setChecked] = useState(false),
-    [decision, decide] = useState(null)
-  const reset = (n) => {
+  const [scenario, setScenario] = useState(0)
+  const [checked, verify] = useState(false)
+  const source = scenario ? known : presented
+  const matches = source === presented
+  const Status = matches ? ShieldCheck : ShieldAlert
+  function reset(n) {
     setScenario(n)
-    setChecked(false)
-    decide(null)
+    verify(false)
   }
-  const valid = decision === scenario
   return (
     <div className="trust">
       <div className="bar">
-        <Segments label="Cas à examiner" items={['Cas A', 'Cas B']} change={reset} value={scenario} />
+        <Segments
+          label="Scénario"
+          items={['Rotation de clé', 'Usurpation']}
+          value={scenario}
+          change={reset}
+        />
         <button className="icon" title="Réinitialiser" onClick={() => reset(scenario)}>
           <RotateCcw />
         </button>
       </div>
       <div className="labgrid">
         <aside>
-          <small>CONNEXION SUSPENDUE</small>
-          <h2>Peut-on faire confiance à srv-fes ?</h2>
+          <small>
+            {checked ? (matches ? 'IDENTITÉ CONFIRMÉE' : 'ACCÈS BLOQUÉ') : 'CONNEXION SUSPENDUE'}
+          </small>
+          <h2>
+            {checked
+              ? matches
+                ? 'Nouvelle clé confirmée'
+                : 'Empreintes différentes'
+              : 'Clé inconnue pour srv-fes'}
+          </h2>
           <p>
-            Comparez la nouvelle empreinte à celle fournie par l’administrateur sur un canal indépendant.
+            {checked
+              ? matches
+                ? 'L’administrateur confirme la rotation de clé. Le client peut mettre à jour la clé mémorisée et se reconnecter.'
+                : 'La clé présentée diffère de celle fournie par l’administrateur. Le client conserve le blocage et signale l’anomalie.'
+              : 'Le serveur présente une clé différente de la clé mémorisée. Vérifiez son empreinte auprès de l’administrateur sur un canal indépendant.'}
           </p>
-          <button className="primary" disabled={checked} onClick={() => setChecked(true)}>
-            <Fingerprint />
-            Vérifier l’empreinte
+          <button className="primary" onClick={() => verify(!checked)}>
+            {checked ? <RotateCcw /> : <Fingerprint />}
+            {checked ? 'Rejouer' : 'Vérifier l’empreinte'}
           </button>
         </aside>
         <div className="trustpanel">
+          <div className="boardtitle">
+            <b>Clé d’hôte SSH</b>
+            <code>srv-fes</code>
+          </div>
           <div className="keyrow">
             <span>Clé mémorisée</span>
             <code>{known}</code>
@@ -422,30 +455,15 @@ export function Trust() {
           </div>
           <div className="keyrow">
             <span>Source fiable</span>
-            <code>{checked ? (scenario ? known : presented) : 'À vérifier'}</code>
+            <code>{checked ? source : 'À vérifier'}</code>
           </div>
-          <div className="choices">
-            <button disabled={!checked} onClick={() => decide(0)}>
-              <ShieldCheck />
-              Valider la nouvelle clé
-            </button>
-            <button disabled={!checked} onClick={() => decide(1)}>
-              <ShieldAlert />
-              Bloquer l’accès
-            </button>
-          </div>
-          <div
-            role="status"
-            className={decision === null ? 'feedback' : valid ? 'feedback good' : 'feedback bad'}
-          >
-            {decision === null
-              ? checked
-                ? 'La clé présentée correspond-elle à la source fiable ?'
-                : 'Empreintes fictives abrégées. Aucun identifiant envoyé.'
-              : (valid ? 'Bonne décision. ' : 'À revoir. ') +
-                (scenario
-                  ? 'Les empreintes diffèrent. Conservez le blocage et signalez l’anomalie.'
-                  : 'L’administrateur confirme la rotation de clé. Vous pouvez mettre à jour la clé mémorisée et vous reconnecter.')}
+          <div role="status" className={'feedback ' + (checked ? (matches ? 'good' : 'bad') : '')}>
+            {checked ? <Status /> : <Fingerprint />}
+            {checked
+              ? matches
+                ? 'Clé présentée conforme à la source fiable.'
+                : 'Clé non reconnue. Aucun identifiant envoyé.'
+              : 'Empreintes fictives abrégées. Aucun identifiant envoyé.'}
           </div>
         </div>
       </div>

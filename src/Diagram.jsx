@@ -20,7 +20,7 @@ function Surface() {
         <feGaussianBlur stdDeviation="9" />
       </filter>
       <pattern id="floor" width="72" height="38" patternUnits="userSpaceOnUse">
-        <path d="M0 19L36 0L72 19L36 38Z" fill="none" stroke="#d4e1f3" strokeWidth=".85" />
+        <path d="M0 19L36 0L72 19L36 38Z" fill="none" stroke="#2b4c6c" strokeWidth=".85" />
       </pattern>
       <radialGradient id="fade">
         <stop offset=".55" stopColor="white" />
@@ -37,7 +37,7 @@ function Laptop() {
     <g transform="translate(19 197)">
       <path
         d="M0 102L131 167L249 111L109 50Z"
-        fill="#446491"
+        fill="#020a15"
         opacity=".36"
         filter="url(#fog)"
         transform="translate(0 12)"
@@ -135,7 +135,7 @@ function Server() {
   )
 }
 function Link({ secure }) {
-  const color = secure ? '#008d80' : '#e1752d'
+  const color = secure ? '#56eed7' : '#ffb272'
   const d = secure
     ? 'M144 192 L235 146 Q247 140 261 140 H438 Q451 140 464 146 L507 168'
     : 'M235 315 L279 337 Q292 343 304 343 H427 Q440 343 452 337 L510 308'
@@ -153,9 +153,9 @@ function Link({ secure }) {
         </g>
       ))}
       <g transform={'translate(357 ' + y + ')'}>
-        <circle r="31" fill="white" stroke={color} strokeOpacity=".2" strokeWidth="2" />
+        <circle r="31" fill="#0d2234" stroke={color} strokeOpacity=".2" strokeWidth="2" />
         <circle r="25" fill={color} />
-        <Icon x="-13" y="-13" width="26" height="26" color="white" strokeWidth="2.3" />
+        <Icon x="-13" y="-13" width="26" height="26" color="#062039" strokeWidth="2.3" />
         <text y={secure ? -52 : 66} textAnchor="middle" fill={color} fontSize="19" fontWeight="800">
           {secure ? 'SSH' : 'Telnet'}
           <tspan fontSize="17" fontWeight="700">
@@ -180,7 +180,7 @@ export default function Diagram() {
       <Link />
       <Laptop />
       <Server />
-      <g textAnchor="middle" fontSize="17" fontWeight="800" fill="#425774">
+      <g textAnchor="middle" fontSize="17" fontWeight="800" fill="#c8d9f1">
         <text x="140" y="404">
           Client
         </text>
